@@ -10,10 +10,11 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-     protected $fillable = [
-    'name','username','email','password',
-    'birthday','about','profile_picture',
-];
+    protected $fillable = [
+        'name','username','email','password',
+        'birthday','about','profile_picture',
+        // 'role','user_type','is_admin', // add if you mass-assign these
+    ];
 
     protected $hidden = [
         'password',
@@ -28,15 +29,13 @@ class User extends Authenticatable
 
     public function isAdmin(): bool
     {
-        return $this->user_type === 'admin';
+        return (bool) ($this->is_admin ?? false)
+            || (($this->user_type ?? null) === 'admin')
+            || (($this->role ?? null) === 'admin');
     }
 
-
-    // onderaan de class
     public function orders()
     {
         return $this->hasMany(Order::class);
     }
-
-
 }

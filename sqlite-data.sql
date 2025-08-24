@@ -39,7 +39,7 @@ UNLOCK TABLES;
 
 LOCK TABLES `contact_messages` WRITE;
 /*!40000 ALTER TABLE `contact_messages` DISABLE KEYS */;
-INSERT INTO `contact_messages` (`id`, `name`, `email`, `message`, `created_at`, `updated_at`) VALUES (6,'lina benhaj','r0887140@student.thomasmore.be','Reservatie om 18u mogelijk?','2025-05-25 17:56:26','2025-05-25 17:56:26');
+INSERT INTO `contact_messages` (`id`, `name`, `email`, `message`, `created_at`, `updated_at`) VALUES (6,'momo khaouch','r0887140@student.thomasmore.be','Reservatie om 18u mogelijk?','2025-05-25 17:56:26','2025-05-25 17:56:26');
 /*!40000 ALTER TABLE `contact_messages` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -115,7 +115,7 @@ UNLOCK TABLES;
 
 LOCK TABLES `news_items` WRITE;
 /*!40000 ALTER TABLE `news_items` DISABLE KEYS */;
-INSERT INTO `news_items` (`id`, `title`, `image_path`, `content`, `published_at`, `created_at`, `updated_at`) VALUES (1,'1+1 gratis!','news/wO71Iq649Uly1CFuWuBelFJREw1HZ3HDtEwOlijX.jpg','test1','2025-05-22 22:00:00','2025-05-25 12:03:15','2025-05-25 13:16:43'),(2,'Ontstaan van pizzeria antonio','news/lrTqSyJvRXczgbfBvFdxpbpyLYv8flMz4jrlJeWZ.png','test 2','2025-05-23 22:00:00','2025-05-25 12:03:15','2025-05-25 13:17:12'),(3,'Eerste demo-item','news/demo1.jpg','Dit is de inhoud van het eerste demo-nieuwsitem.','2025-05-23 19:00:44','2025-05-25 19:00:44','2025-05-25 19:00:44'),(4,'Tweede demo-item','news/demo2.jpg','Dit is de inhoud van het tweede demo-nieuwsitem.','2025-05-24 19:00:44','2025-05-25 19:00:44','2025-05-25 19:00:44'),(5,'Lol','news/r45g5gnaeTd0XWvUhUjcjvktp6zpMZbUWfFvv1ih.webp',',nezkdnjkn','2025-05-24 22:00:00','2025-05-25 19:52:46','2025-05-25 19:52:46');
+INSERT INTO `news_items` (`id`, `title`, `image_path`, `content`, `published_at`, `created_at`, `updated_at`) VALUES (1,'1+1 gratis!','news/wO71Iq649Uly1CFuWuBelFJREw1HZ3HDtEwOlijX.jpg','test1','2025-05-22 22:00:00','2025-05-25 12:03:15','2025-05-25 13:16:43'),(2,'Ontstaan van FashionHub Studio.','news/lrTqSyJvRXczgbfBvFdxpbpyLYv8flMz4jrlJeWZ.png','test 2','2025-05-23 22:00:00','2025-05-25 12:03:15','2025-05-25 13:17:12'),(3,'Eerste demo-item','news/demo1.jpg','Dit is de inhoud van het eerste demo-nieuwsitem.','2025-05-23 19:00:44','2025-05-25 19:00:44','2025-05-25 19:00:44'),(4,'Tweede demo-item','news/demo2.jpg','Dit is de inhoud van het tweede demo-nieuwsitem.','2025-05-24 19:00:44','2025-05-25 19:00:44','2025-05-25 19:00:44'),(5,'Lol','news/r45g5gnaeTd0XWvUhUjcjvktp6zpMZbUWfFvv1ih.webp',',nezkdnjkn','2025-05-24 22:00:00','2025-05-25 19:52:46','2025-05-25 19:52:46');
 /*!40000 ALTER TABLE `news_items` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -134,7 +134,7 @@ UNLOCK TABLES;
 
 LOCK TABLES `password_reset_tokens` WRITE;
 /*!40000 ALTER TABLE `password_reset_tokens` DISABLE KEYS */;
-INSERT INTO `password_reset_tokens` (`email`, `token`, `created_at`) VALUES ('Benhaj.L@outlook.com','$2y$12$EOC3SvtmJDShBMrGZCcnleACRbx8Z4n2/ePzHRdf2jkrD10KtotxG','2025-05-26 11:00:18');
+INSERT INTO `password_reset_tokens` (`email`, `token`, `created_at`) VALUES ('Khaouch.m.L@outlook.com','$2y$12$EOC3SvtmJDShBMrGZCcnleACRbx8Z4n2/ePzHRdf2jkrD10KtotxG','2025-05-26 11:00:18');
 /*!40000 ALTER TABLE `password_reset_tokens` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -153,7 +153,7 @@ UNLOCK TABLES;
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` (`id`, `name`, `username`, `email`, `email_verified_at`, `password`, `user_type`, `role`, `birthday`, `about`, `profile_picture`, `is_admin`, `remember_token`, `created_at`, `updated_at`) VALUES (1,'Admin Gebruiker','admin','admin@ehb.be',NULL,'$2y$12$0rzXrQ3k45Y/agpiEj3RaeZXa0OtpvCQ/rBKEdlAtc/bsZlf9vNcS','user','user',NULL,NULL,NULL,1,NULL,'2025-05-25 12:03:15','2025-05-25 19:20:50'),(2,'lina benhaj','Lina','Benhaj.L@outlook.com',NULL,'$2y$12$55DQM4jzd130GWYC7L.20Oed94WhtYxkjuHNwApalNDD86eG9Z7HW','user','user','2025-05-19','ik ben tof!','profiles/JPodSaao4NRI4O38JPw7hA00Nk4bRG5MKnScvBFN.jpg',0,NULL,'2025-05-25 15:40:57','2025-05-26 10:45:39');
+INSERT INTO `users` (`id`, `name`, `username`, `email`, `email_verified_at`, `password`, `user_type`, `role`, `birthday`, `about`, `profile_picture`, `is_admin`, `remember_token`, `created_at`, `updated_at`) VALUES (1,'Admin Gebruiker','admin','admin@ehb.be',NULL,'$2y$12$0rzXrQ3k45Y/agpiEj3RaeZXa0OtpvCQ/rBKEdlAtc/bsZlf9vNcS','user','user',NULL,NULL,NULL,1,NULL,'2025-05-25 12:03:15','2025-05-25 19:20:50'),(2,'momo khaouch','Mohammed','Khaouch.m.L@outlook.com',NULL,'$2y$12$55DQM4jzd130GWYC7L.20Oed94WhtYxkjuHNwApalNDD86eG9Z7HW','user','user','2025-05-19','ik ben tof!','profiles/JPodSaao4NRI4O38JPw7hA00Nk4bRG5MKnScvBFN.jpg',0,NULL,'2025-05-25 15:40:57','2025-05-26 10:45:39');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

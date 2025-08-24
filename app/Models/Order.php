@@ -1,5 +1,4 @@
 <?php
-// app/Models/Order.php
 
 namespace App\Models;
 
@@ -8,8 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Order extends Model
 {
     protected $fillable = [
-        'user_id',
-        'total_price',
+        'user_id', 'status', 'total_price',
     ];
 
     public function user()
@@ -17,8 +15,16 @@ class Order extends Model
         return $this->belongsTo(User::class);
     }
 
-public function pizzas()
-{
-    return $this->belongsToMany(Pizza::class)->withPivot('quantity');
-}
+    public function products()
+    {
+        return $this->belongsToMany(Product::class)
+            ->withPivot(['size', 'color', 'quantity', 'unit_price', 'line_total'])
+            ->withTimestamps();
+    }
+
+    public function recalcTotal(): void
+    {
+        $total = $this->products()->sum('order_product.line_total');
+        $this->update(['total_price' => $total]);
+    }
 }

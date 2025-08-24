@@ -1,41 +1,60 @@
-@extends('layouts.user')
+@extends('layouts.app')
+@section('title', 'Mijn dashboard – FashionHub Studio')
 
 @section('content')
-  <div style="background:#fff; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1); padding:2rem;">
-    <h1 style="font-family:'Sigmar One',cursive; color:#8B0000; margin-bottom:1rem;">
-      Dashboard Gebruiker
-    </h1>
-
-    <section style="display:flex; gap:2rem; align-items:center; margin-bottom:2rem;">
-      @if(auth()->user()->profile_picture)
-        <img src="{{ asset('storage/' . auth()->user()->profile_picture) }}"
-             alt="Profielfoto" style="width:120px; height:120px; object-fit:cover; border-radius:50%;">
-      @else
-        <div style="width:120px; height:120px; background:#eee; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#777;">
-          Geen foto
+  @if(auth()->user()->isAdmin())
+    <div class="section" style="margin-top:0; border-left:4px solid var(--brand-500)">
+      <div class="stack" style="justify-content:space-between; align-items:center">
+        <div>
+          <strong>Je bent ingelogd als admin.</strong>
+          <span class="muted" style="margin-left:.5rem">Gebruik het admin dashboard om te beheren.</span>
         </div>
+        <a class="btn btn-primary" href="{{ route('admin.dashboard') }}">Naar admin →</a>
+      </div>
+    </div>
+  @endif
+
+  <section class="section" style="margin-top:16px">
+    <div class="stack" style="align-items:flex-start; gap:16px">
+      @if(auth()->user()->profile_picture)
+        <img src="{{ asset('storage/' . auth()->user()->profile_picture) }}" alt="Profielfoto"
+             style="width:96px; height:96px; border-radius:50%; object-fit:cover; border:1px solid rgba(255,255,255,.08)">
+      @else
+        <div class="card" style="width:96px; height:96px; border-radius:50%; display:grid; place-items:center">Geen foto</div>
       @endif
 
-      <div>
-        <p><strong>Naam:</strong> {{ auth()->user()->name }}</p>
-        <p><strong>Gebruikersnaam:</strong> {{ auth()->user()->username }}</p>
-        <p><strong>E-mail:</strong> {{ auth()->user()->email }}</p>
+      <div class="card" style="flex:1">
+        <div class="card-body">
+          <h2 style="margin:0 0 .25rem 0">Welkom, {{ auth()->user()->name }}</h2>
+          <div class="grid" style="grid-template-columns: repeat(3,minmax(0,1fr)); gap:10px; margin-top:10px">
+            <div class="section" style="padding:12px">
+              <div class="muted" style="font-size:.85rem">Gebruikersnaam</div>
+              <strong>{{ auth()->user()->username }}</strong>
+            </div>
+            <div class="section" style="padding:12px">
+              <div class="muted" style="font-size:.85rem">E-mail</div>
+              <strong>{{ auth()->user()->email }}</strong>
+            </div>
+            <div class="section" style="padding:12px">
+              <div class="muted" style="font-size:.85rem">Geboortedatum</div>
+              <strong>
+                {{ auth()->user()->birthday ? \Carbon\Carbon::parse(auth()->user()->birthday)->format('d-m-Y') : 'Niet opgegeven' }}
+              </strong>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="muted" style="margin-bottom:6px">Over mij</div>
+            <div class="card" style="padding:12px">{{ auth()->user()->about ?: 'Geen extra info' }}</div>
+          </div>
+
+          <div class="stack" style="justify-content:flex-end; margin-top:16px">
+            <a class="btn btn-muted" href="{{ url('/orders') }}">Mijn bestellingen</a>
+            <a class="btn btn-muted" href="{{ url('/cart') }}">Winkelmand</a>
+            <a class="btn btn-primary" href="{{ route('user.edit') }}">Profiel bewerken</a>
+          </div>
+        </div>
       </div>
-    </section>
-
-    <section style="background:#fffef6; padding:1rem; border-radius:6px; margin-bottom:2rem;">
-      <h2 style="font-family:'Sigmar One',cursive; color:#8B0000; margin-bottom:.5rem;">Persoonlijke gegevens</h2>
-      <p>
-        <strong>Geboortedatum:</strong>
-        {{ auth()->user()->birthday ? \Carbon\Carbon::parse(auth()->user()->birthday)->format('d-m-Y') : 'Niet opgegeven' }}
-      </p>
-      <p><strong>Over mij:</strong> {{ auth()->user()->about ?? 'Geen extra info' }}</p>
-    </section>
-
-    <div style="text-align:right;">
-      <x-button color="primary" onclick="location.href='{{ route('user.edit') }}'">
-        Profiel bewerken
-      </x-button>
     </div>
-  </div>
+  </section>
 @endsection

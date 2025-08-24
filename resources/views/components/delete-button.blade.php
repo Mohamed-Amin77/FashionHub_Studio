@@ -1,4 +1,3 @@
-{{-- resources/views/components/delete-button.blade.php --}}
 @props(['action'])
 
 <form method="POST" action="{{ $action }}" style="display:inline;">

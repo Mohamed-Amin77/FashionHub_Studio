@@ -7,12 +7,33 @@ use Illuminate\Http\Request;
 
 class AdminMiddleware
 {
+    /**
+     * Ensure the authenticated user is an admin.
+     */
     public function handle(Request $request, Closure $next)
     {
-        if (! $request->user() || ! $request->user()->is_admin) {
-            abort(403, 'Je hebt geen toegang tot dit gedeelte.');
+        $user = $request->user();
+
+        // Not logged in → send to login
+        if (!$user) {
+            return redirect()->route('login');
         }
 
-        return $next($request);
+        // Prefer a central method if your model has it
+        if (method_exists($user, 'isAdmin') && $user->isAdmin()) {
+            return $next($request);
+        }
+
+        // Fallback checks (support multiple legacy columns)
+        $isAdmin =
+            (bool)($user->is_admin ?? false) ||
+            (($user->user_type ?? null) === 'admin') ||
+            (($user->role ?? null) === 'admin');
+
+        if ($isAdmin) {
+            return $next($request);
+        }
+
+        abort(403, 'Je hebt geen toegang tot dit gedeelte.');
     }
 }

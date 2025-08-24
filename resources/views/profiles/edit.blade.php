@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Profiel bewerken – Pizzeria Antonio')
+@section('title', 'Profiel bewerken – FashionHub Studio.')
 
 @section('content')
   <main class="p-8 max-w-xl mx-auto bg-white rounded-lg shadow">

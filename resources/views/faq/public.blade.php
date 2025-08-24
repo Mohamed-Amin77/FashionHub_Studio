@@ -1,40 +1,30 @@
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Veelgestelde vragen – Pizzeria Antonio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sigmar+One&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-</head>
-<body class="bg-yellow-50 font-outfit">
+@extends('layouts.app')
 
-  @include('partials.header')
-  @include('partials.navbar')
+@section('title', 'Veelgestelde vragen')
 
-  <main class="container mx-auto mt-10 p-8 bg-white rounded-lg shadow">
-    <h1 class="font-sigmar text-3xl text-red-900 mb-6">Veelgestelde vragen</h1>
+@section('content')
+  <section class="section">
+    <h1 style="margin:0 0 12px 0">Veelgestelde vragen</h1>
+    <p class="muted" style="margin:0 0 16px 0">Vind snel een antwoord per categorie.</p>
 
-    @foreach ($categories as $category)
-      <section class="mb-8">
-        <h2 class="text-2xl font-semibold text-red-800 mb-4">{{ $category->name }}</h2>
-        <ul class="list-disc ml-5 space-y-3">
-          @foreach ($category->faqs as $faq)
-            <li>
-              <button class="font-semibold text-red-900 focus:outline-none">
-                {{ $faq->question }}
-              </button>
-              <p class="mt-1 text-gray-700">
-                {{ $faq->answer }}
-              </p>
-            </li>
-          @endforeach
-        </ul>
-      </section>
-    @endforeach
-  </main>
-
-  @include('partials.footer')
-
-</body>
-</html>
+    <div class="stack" style="gap:16px">
+      @forelse ($categories as $category)
+        <article class="card">
+          <div class="card-body">
+            <h3 style="margin:0 0 10px 0">{{ $category->name }}</h3>
+            <ul style="margin:0; padding-left:1.2rem; list-style:disc">
+              @foreach ($category->faqs as $faq)
+                <li style="margin:.35rem 0">
+                  <strong>{{ $faq->question }}</strong><br>
+                  <span class="muted">{{ $faq->answer }}</span>
+                </li>
+              @endforeach
+            </ul>
+          </div>
+        </article>
+      @empty
+        <p class="muted">Er zijn nog geen FAQ-items.</p>
+      @endforelse
+    </div>
+  </section>
+@endsection

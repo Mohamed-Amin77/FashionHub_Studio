@@ -28,37 +28,41 @@
           </tr>
         </thead>
         <tbody>
-          @foreach($orders as $order)
-            @php $linePizzas = $order->pizzas ?? collect(); @endphp
-            <tr style="border-bottom:1px solid #ddd;">
-              <td style="padding:.75rem;">{{ $order->id }}</td>
-              <td style="padding:.75rem;">
-                <ul style="margin:0; padding-left:1rem; list-style:disc;">
-                  @foreach($linePizzas as $pizza)
-                    <li>
-                      {{ $pizza->name }} × {{ $pizza->pivot->quantity }} —
-                      €{{ number_format($pizza->pivot->price * $pizza->pivot->quantity,2,',','.') }}
-                    </li>
-                  @endforeach
-                </ul>
-              </td>
-              <td style="padding:.75rem;">
-                € {{ number_format($order->total_price,2,',','.') }}
-              </td>
-              <td style="padding:.75rem;">
-                {{ $order->created_at->format('d-m-Y H:i') }}
-              </td>
-              <td style="padding:.75rem; white-space:nowrap;">
-                <form action="{{ route('orders.destroy', $order) }}"
-                      method="POST"
-                      onsubmit="return confirm('Weet je zeker dat je je bestelling wilt verwijderen?');"
-                      style="display:inline;">
-                  @csrf @method('DELETE')
-                  <x-button color="danger" size="sm">Verwijderen</x-button>
-                </form>
-              </td>
-            </tr>
-          @endforeach
+    @foreach($orders as $order)
+      @php $lineItems = $order->products ?? collect(); @endphp
+      <tr style="border-bottom:1px solid #ddd;">
+        <td style="padding:.75rem;">{{ $order->id }}</td>
+        <td style="padding:.75rem;">
+          <ul style="margin:0; padding-left:1rem; list-style:disc;">
+            @foreach($lineItems as $product)
+              <li>
+                {{ $product->name }}
+                @if($product->pivot->size || $product->pivot->color)
+                  <small> ({{ $product->pivot->size ?? '—' }}, {{ $product->pivot->color ?? '—' }})</small>
+                @endif
+                × {{ $product->pivot->quantity }} —
+                €{{ number_format($product->pivot->unit_price * $product->pivot->quantity, 2, ',', '.') }}
+              </li>
+            @endforeach
+          </ul>
+        </td>
+        <td style="padding:.75rem;">
+          € {{ number_format($order->total_price,2,',','.') }}
+        </td>
+        <td style="padding:.75rem;">
+          {{ $order->created_at->format('d-m-Y H:i') }}
+        </td>
+        <td style="padding:.75rem; white-space:nowrap;">
+          <form action="{{ route('orders.destroy', $order) }}"
+                method="POST"
+                onsubmit="return confirm('Weet je zeker dat je je bestelling wilt verwijderen?');"
+                style="display:inline;">
+            @csrf @method('DELETE')
+            <x-button color="danger" size="sm">Verwijderen</x-button>
+          </form>
+        </td>
+      </tr>
+    @endforeach
         </tbody>
       </table>
     @endif

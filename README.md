@@ -1,56 +1,98 @@
-1. Projectbeschrijving en functionaliteiten
-Deze webapplicatie voor een Italiaans restaurant biedt bezoekers een compleet overzicht van het menu én laat hen pizza’s bestellen en bekijken in mijn bestellingen na ingelogd te zijn. Daarnaast kunnen geregistreerde gebruikers nieuwsberichten lezen, FAQ’s bekijken en eigen vragen indienen, en hun profiel (profielfoto, gebruikersnaam, verjaardag, bio) updaten. Beheerders krijgen via een beveiligd admin-dashboard over bestellingen, nieuws, contactberichten en FAQ’s, én kunnen nieuwe gebruikers en rechten beheren.
+# FashionHub Studio
 
-2. Belangrijkste functionaliteiten
+## Moderne Laravel webshop gemaakt voor examen Backend Web
 
-Publieke homepage: menu-overzicht, nieuwsfeed, FAQ-categorieën en recente gebruikers.
+## Projectbeschrijving
 
-Gebruikersauthenticatie: registratie met e-mailverificatie, login en wachtwoordreset.
+FashionHub Studio is een full-stack Laravel webshop.  
+Bezoekers ontdekken en bekijken producten; ingelogde klanten beheren profiel en bestellingen; admins beheren producten, orders, nieuws, FAQ en contactberichten — allemaal op één dashboard.
 
-Profielbeheer: profielfoto uploaden, naam/wachtwoord/wachtwoordreset, verjaardag en bio aanpassen.
+Stappen voor de gebruiker:
 
-Menu & bestelsysteem: pizza’s met afbeelding en prijs, winkelwagen en bestelworkflow.
+1. _Shoppen_ → productenlijst, zoeken, detailpagina.
+2. _Winkelmand & Checkout_ → toevoegen, bijwerken, plaatsen.
+3. _Account_ → registreren/inloggen, profiel bijwerken, bestellingen raadplegen.
+4. _Support_ → FAQ bekijken/indienen, contactformulier sturen, nieuws lezen.
 
-Nieuws: items met tags, publicatiedatum en paginering.
+---
 
-FAQ: bekijken per categorie en eigen vragen indienen.
+## Functionele eigenschappen
 
-Contactformulier: bezoekers kunnen berichten sturen, admins kunnen beantwoorden.
+-   Publiek: Home, Shop, Nieuws, FAQ, Contact.
+-   Zoeken & filteren van producten.
+-   Winkelmand + Checkout (CRUD: toevoegen, bijwerken, verwijderen, bestellen).
+-   Authenticatie: registreren, inloggen, wachtwoord reset.
+-   Gebruikersdashboard: profiel bewerken + bestellingen.
+-   Admin-dashboard:
+-   CRUD voor gebruikers, producten (met foto’s), bestellingen, nieuws, FAQ en contact-inbox.
+-   E-mailnotificaties (contactformulier).
+-   Beveiliging: CSRF, validatie, role-aware menu’s.
+-   Responsief ontwerp (moderne dark UI).
 
-Admin-dashboard: beveiligd via Middleware, met CRUD-functionaliteit voor news, FAQ, contact en bestellingen.
+---
 
-Bestelsysteem: De gebruiker die ingelogd is kan pizza's bestellen.
+## Technische vereisten & implementatie
 
+### Backend (Laravel)
 
-3. Tests uitvoeren
-Alle PHPUnit-tests staan in tests/Feature. 
+-   Laravel 10+ met PHP 8.2.
+-   Migraties & seeders voor demo-data.
+-   Policies & Middleware voor toegangscontrole.
+-   Storage-link voor productafbeeldingen.
 
-https://www.swisstransfer.com/d/63e799cf-b308-4f49-8875-6e92d2e6828a
+### Frontend
 
-5. Screenshots
+-   Blade templates + Tailwind/Vite.
+-   Responsieve layout (`layouts.app`, `admin.layout`).
+-   Validatie en foutmeldingen in formulieren.
 
-link naar de screenshots van mijn website : https://www.swisstransfer.com/d/b20417fd-9f13-4027-bcab-2988c9b67eaa = u moet het downloaden
+### Database
 
+-   SQLite (dev) of MySQL/PostgreSQL.
+-   Tabellen: Users, Profiles, Products, Orders, News, FAQ, ContactMessages.
 
-6. Gebruikte bronnen
+## Installatie
 
-Laravel Docs voor framework-functionaliteit.
+```plaintext
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+```
 
-Tailwind CSS Docs voor styling.
+### Database
 
-Vite Docs voor bundling.
+```plaintext
+mkdir -p database && touch database/database.sqlite
+```
 
-ChatGPT AI-ondersteuning voor:
+```plaintext
+php artisan storage:link
+php artisan migrate:fresh --seed #Seeders
+```
 
-PHPUnit-tests in tests/Feature/ProfileTest.php (regels 1–20),
+### Start the project
 
-debuggen van bestel-logica in app/Http/Controllers/Admin/OrderController.php (regels 14–27),
+```plaintext
+npm run dev      # Vite -> In one cmd
+php artisan serve #In another cmd
+```
 
-validatieklassen in app/Http/Requests/ProfileUpdateRequest.php (regels 5–14),
+### Configuratie (.env)
 
-inrichting van app/Http/Middleware (regels 1–20).
+```plaintext
+APP_NAME="FashionHub Studio"
+APP_URL=http://127.0.0.1:8000
 
-Gebruikt om te debuggen in het algemeen
+DB_CONNECTION=sqlite
+DB_DATABASE=<!PATHNAARHETPROJECT!>database/database.sqlite
 
-Foto's van internet voor de profielfoto's 
+MAIL_MAILER=smtp
+MAIL_HOST=127.0.0.1
+MAIL_PORT=1025
+MAIL_FROM_ADDRESS="noreply@ehb.be"
+MAIL_FROM_NAME="${APP_NAME}"
+MAIL_ADMIN=admin@ehb.be
 
+QUEUE_CONNECTION=sync
+```

@@ -25,7 +25,6 @@
   <p><strong>Geboortedatum:</strong> {{ $user->birthday ?? 'Niet opgegeven' }}</p>
   <p><strong>Over mij:</strong> {{ $user->about ?? 'Geen extra info' }}</p>
 
-  {{-- Terugknop --}}
   <div style="margin-top:2rem; text-align:center;">
     <a href="{{ route('home') }}"
        style="display:inline-block; color:#8B0008; font-weight:bold; text-decoration:none; background:#FFF7D4; border:1px solid #8B0008; padding:.5rem 1rem; border-radius:6px;">

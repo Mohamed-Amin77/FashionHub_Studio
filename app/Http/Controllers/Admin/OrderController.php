@@ -12,7 +12,7 @@ class OrderController extends Controller
     public function index(Request $request)
     {
         
-        $orders = Order::with(['user', 'pizzas'])
+        $orders = Order::with(['user', 'products'])
                        ->orderBy('created_at', 'desc')
                        ->paginate(10); // max tien is obverzichtelijker
 

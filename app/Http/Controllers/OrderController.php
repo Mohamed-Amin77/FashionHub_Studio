@@ -3,56 +3,47 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Order;
-use App\Models\Pizza;
 use Illuminate\Support\Facades\Auth;
 
 class OrderController extends Controller
 {
-    public function store(Request $request)
-    {
-        // Valideer dat er één pizza-id binnenkomt
-        $data = $request->validate([
-            'pizza' => 'required|exists:pizzas,id',
-        ]);
-
-        $user  = Auth::user();
-        $pizza = Pizza::findOrFail($data['pizza']);
-
-        // Maak een nieuwe bestelling aan
-        $order = Order::create([
-            'user_id'     => $user->id,
-            'total_price' => $pizza->price,  
-        ]);
-
-        // Koppel de pizza met quantity=1 en unit-price
-        $order->pizzas()->attach($pizza->id, [
-            'quantity' => 1,
-            'price'    => $pizza->price,
-        ]);
-
-        // Redirect naar “Mijn bestellingen”
-        return redirect()
-            ->route('orders.index')
-            ->with('success', 'Pizza “'.$pizza->name.'” besteld!');
-    }
-
+    /**
+     * List the authenticated user's orders.
+     */
     public function index()
     {
         $orders = Auth::user()
-                      ->orders()
-                      ->with('pizzas')
-                      ->latest()
-                      ->get();
+            ->orders()
+            ->with(['products' => function ($q) {
+                $q->withPivot(['size', 'color', 'quantity', 'unit_price', 'line_total']);
+            }])
+            ->latest()
+            ->get();
 
         return view('orders.index', compact('orders'));
     }
 
+    /**
+     * (Deprecated) Direct order creation.
+     * Keep as a guard to funnel users into the cart.
+     */
+    public function store()
+    {
+        return redirect()
+            ->route('cart.index')
+            ->with('success', 'Gebruik de winkelwagen om te bestellen.');
+    }
+
+    /**
+     * Delete an order the user owns.
+     */
     public function destroy(Order $order)
     {
-        // controleer dat order bij deze user hoort
+        abort_unless($order->user_id === Auth::id(), 403);
+
         $order->delete();
+
         return back()->with('success', 'Bestelling verwijderd.');
     }
 }

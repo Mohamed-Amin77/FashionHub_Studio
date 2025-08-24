@@ -1,26 +1,33 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
-    </div>
+@extends('layouts.app')
 
-    <form method="POST" action="{{ route('password.confirm') }}">
-        @csrf
-        
-        <div>
-            <x-input-label for="password" :value="__('Password')" />
+@section('title', 'Bevestig wachtwoord – FashionHub Studio.')
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+@section('content')
+  <section class="section" style="max-width:420px; margin:28px auto;">
+    <h1 style="margin:0 0 12px; font-weight:800;">Bevestig je wachtwoord</h1>
+    <p class="muted" style="margin:0 0 16px;">Dit is een beveiligd gedeelte. Bevestig je wachtwoord om door te gaan.</p>
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+    @if ($errors->any())
+      <div style="background:#1a1212; border:1px solid #4a2323; color:#f2b8b5; padding:12px; border-radius:12px; margin-bottom:12px">
+        <ul style="margin:0; padding-left:18px;">
+          @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+          @endforeach
+        </ul>
+      </div>
+    @endif
 
-        <div class="flex justify-end mt-4">
-            <x-primary-button>
-                {{ __('Confirm') }}
-            </x-primary-button>
-        </div>
+    <form method="POST" action="{{ route('password.confirm') }}" class="stack" style="flex-direction:column; gap:12px;">
+      @csrf
+
+      <div>
+        <label for="password" class="muted" style="display:block; margin-bottom:6px;">Wachtwoord</label>
+        <input id="password" name="password" type="password" required autocomplete="current-password" class="field">
+      </div>
+
+      <div>
+        <button class="btn btn-primary" type="submit" style="width:100%; justify-content:center;">Bevestigen</button>
+      </div>
     </form>
-</x-guest-layout>
+  </section>
+@endsection

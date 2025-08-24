@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Profielen – Pizzeria Antonio')
+@section('title', 'Profielen – FashionHub Studio.')
 
 @section('content')
 <main style="padding:2rem; max-width:1000px; margin:auto;">

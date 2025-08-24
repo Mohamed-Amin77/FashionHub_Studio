@@ -1,14 +1,20 @@
-<form action="{{ route('orders.store') }}" method="POST">
-    @csrf
-    <label for="pizza_id">Kies een pizza:</label>
-    <select name="pizza_id" id="pizza_id" required>
-        @foreach($pizzas as $pizza)
-            <option value="{{ $pizza->id }}">{{ $pizza->name }}</option>
-        @endforeach
-    </select>
+<form action="{{ route('cart.add') }}" method="POST" style="max-width:420px;">
+  @csrf
 
-    <label for="aantal">Aantal:</label>
-    <input type="number" name="aantal" min="1" required>
+  <label for="product_id">Kies een product:</label>
+  <select name="product_id" id="product_id" required>
+    @foreach($products as $product)
+      <option value="{{ $product->id }}">{{ $product->name }} — €{{ number_format($product->price,2,',','.') }}</option>
+    @endforeach
+  </select>
 
-    <button type="submit">Bestellen</button>
+  <div style="display:flex; gap:.5rem; margin-top:.75rem;">
+    <input type="text" name="size" placeholder="Maat (optioneel)" />
+    <input type="text" name="color" placeholder="Kleur (optioneel)" />
+  </div>
+
+  <label for="quantity" style="margin-top:.75rem;">Aantal:</label>
+  <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+
+  <button type="submit" style="margin-top:1rem;">Toevoegen aan winkelwagen</button>
 </form>

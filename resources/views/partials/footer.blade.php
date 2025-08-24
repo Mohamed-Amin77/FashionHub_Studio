@@ -1,28 +1,48 @@
- <footer style="background:#8B0000; color:white; padding:2rem 1rem;">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-around; max-width:1200px; margin:0 auto;">
-            <div style="flex:1; min-width:200px; margin:1rem;">
-                <h3 style="color:#F6E27F;">OVER ONS</h3>
-                <p>Onze pizzeria staat voor authentieke Italiaanse pizza’s, vers bereid met de beste ingrediënten.<br>
-                   Gezellige sfeer en heerlijke smaken in het hart van België.</p>
-            </div>
-            <div style="flex:1; min-width:200px; margin:1rem;">
-                <h3 style="color:#F6E27F;">CONTACT</h3>
-                <p>Marktstraat 12<br>1000 Brussel</p>
-                <p>+32 2 123 45 67</p>
-                <p>
-                    <a href="mailto:info@jouwpizzeria.be" style="color:#F6E27F; text-decoration:none;">
-                        info@jouwpizzeria.be
-                    </a>
-                </p>
-            </div>
-            <div style="flex:1; min-width:200px; margin:1rem;">
-                <h3 style="color:#F6E27F;">OPENINGSTIJDEN</h3>
-                <p>Maandag: Gesloten</p>
-                <p>Di - Za: 11:00 - 22:30</p>
-                <p>Zondag: 12:00 - 21:00</p>
-            </div>
-        </div>
-        <div style="margin-top:2rem; text-align:center; font-size:0.9rem;">
-            © 2025 Pizzeria Antonio | Alle rechten voorbehouden | Design door: Lina Benhaj
-        </div>
-    </footer>
+<footer class="site">
+  <div class="container foot">
+    <div>
+      <div class="stack" style="gap:.5rem">
+        <span class="brand-logo" aria-hidden="true"></span>
+        <strong>FashionHub Studio</strong>
+      </div>
+      <p class="muted" style="margin-top:.6rem">
+        Tijdloze kleding en moderne essentials. Zorgvuldig geselecteerd voor kwaliteit en stijl.
+      </p>
+      <div style="margin-top:.8rem">
+        <span class="badge">Gratis retour 30 dagen</span>
+      </div>
+    </div>
+
+    <div>
+      <h4 style="margin:0 0 .5rem; font-weight:700">Shop</h4>
+      <ul style="list-style:none; padding:0; margin:0; display:grid; gap:.35rem">
+        <li><a class="link" href="{{ route('products.index') }}">Alle producten</a></li>
+        <!-- <li><a class="link" href="{{ url('/cart') }}">Winkelmand</a></li>
+        <li><a class="link" href="{{ url('/orders') }}">Bestellingen</a></li> -->
+      </ul> 
+    </div>
+
+    <div>
+      <h4 style="margin:0 0 .5rem; font-weight:700">Informatie</h4>
+      <ul style="list-style:none; padding:0; margin:0; display:grid; gap:.35rem">
+        <li><a class="link" href="{{ route('news.index') }}">Nieuws</a></li>
+        <li><a class="link" href="{{ route('faq.public') }}">FAQ</a></li>
+        <li><a class="link" href="{{ route('contact.form') }}">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 style="margin:0 0 .5rem; font-weight:700">Contact</h4>
+      <p class="muted" style="margin:.2rem 0">Brussel, België</p>
+      <a class="link" href="mailto:mohamed-amin.khaouch@student.ehb.be">mohamed-amin.khaouch@student.ehb.be</a>
+      <p class="muted" style="margin:.8rem 0 0">+32 2 123 45 67</p>
+    </div>
+  </div>
+
+  <div style="border-top:1px solid rgba(255,255,255,.06)">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; padding: 14px 0; font-size:.9rem; color:var(--muted)">
+      <span>© {{ date('Y') }} FashionHub Studio. Alle rechten voorbehouden.</span>
+      
+    </div>
+  </div>
+</footer>

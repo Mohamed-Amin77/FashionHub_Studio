@@ -3,28 +3,39 @@
 @section('title', 'Bericht bekijken – Admin Panel')
 
 @section('content')
-<main style="flex:1; padding:2rem; overflow-y:auto; background:#FFF7D4;">
-  <h1 style="color:#8B0000;">Bericht van {{ $message->name }}</h1>
-
-  <div style="margin-top:2rem; background:#fff; padding:2rem; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.1); max-width:700px;">
-    <p><strong>Naam:</strong> {{ $message->name }}</p>
-    <p><strong>E-mail:</strong> <a href="mailto:{{ $message->email }}" style="color:#0066cc;">{{ $message->email }}</a></p>
-    <p><strong>Onderwerp:</strong> {{ $message->subject }}</p>
-    <p><strong>Bericht:</strong></p>
-    <p style="white-space:pre-line;">{{ $message->message }}</p>
-
-    <div style="margin-top:2rem; display:flex; justify-content:space-between;">
-      <a href="{{ route('admin.contact.index') }}" style="text-decoration:none; color:#8B0000;">← Terug naar inbox</a>
+  <section class="section" style="margin-top:12px">
+    <div class="stack" style="justify-content:space-between; align-items:flex-end; margin-bottom:8px">
+      <h1 style="margin:0">Bericht van {{ $message->name }}</h1>
 
       <form method="POST" action="{{ route('admin.contact.destroy', $message->id) }}"
-            onsubmit="return confirm('Weet je zeker dat je dit bericht wilt verwijderen?')" style="display:inline;">
-        @csrf
-        @method('DELETE')
-        <button type="submit" style="background:none; border:none; color:#c00; cursor:pointer;">
-          Bericht verwijderen
-        </button>
+            onsubmit="return confirm('Weet je zeker dat je dit bericht wilt verwijderen?')">
+        @csrf @method('DELETE')
+        <button class="btn btn-ghost" type="submit">Verwijder</button>
       </form>
     </div>
-  </div>
-</main>
+
+    <div class="stack" style="gap:16px; flex-direction:column; align-items:stretch">
+      <div class="card" style="width:100%">
+        <div class="card-body">
+          <p class="muted" style="margin:.2rem 0"><strong>Naam:</strong> {{ $message->name }}</p>
+          <p class="muted" style="margin:.2rem 0">
+            <strong>E-mail:</strong>
+            <a href="mailto:{{ $message->email }}" class="link">{{ $message->email }}</a>
+          </p>
+          <p class="muted" style="margin:.2rem 0"><strong>Onderwerp:</strong> {{ $message->subject }}</p>
+        </div>
+      </div>
+
+      <article class="card" style="width:100%">
+        <div class="card-body">
+          <h3 style="margin:0 0 .5rem 0">Bericht</h3>
+          <p style="white-space:pre-wrap; margin:0">{{ $message->message }}</p>
+        </div>
+      </article>
+
+      <div class="stack" style="justify-content:space-between">
+        <a class="btn btn-muted" href="{{ route('admin.contact.index') }}">← Terug naar inbox</a>
+      </div>
+    </div>
+  </section>
 @endsection

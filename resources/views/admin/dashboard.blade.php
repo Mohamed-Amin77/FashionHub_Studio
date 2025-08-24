@@ -1,37 +1,77 @@
 @extends('admin.layout')
-@section('title', 'Admin Dashboard – Pizzeria Antonio')
+@section('title', 'Admin Dashboard – FashionHub Studio')
 
 @section('content')
-<main style="flex:1; padding:2rem; overflow-y:auto; display:flex; flex-direction:column; min-height:100vh; background:#FFF7D4;">
-  <div style="margin-bottom:2rem;">
-    <h1 style="font-family:'Sigmar One', cursive; font-size:2rem; color:#8B0000;">Welkom, {{ $admin->name ?? 'Admin' }}</h1>
-    <p style="color:#555;">Ingelogd als: {{ $admin->email ?? 'admin@ehb.be' }}</p>
-  </div>
-
-  <section style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:2rem;">
-    <!-- Totaal Gebruikers -->
-    <div style="background:#FFE5EC; padding:2rem; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,0.1); text-align:center;">
-      <h3 style="font-size:1.4rem; font-weight:bold; margin-bottom:1rem;">Totaal gebruikers</h3>
-      <p style="font-size:2.5rem; color:#8B0000; margin:0;">{{ $userCount }}</p>
+  <section class="section" style="margin-top:0">
+    <div class="stack" style="justify-content:space-between; align-items:flex-end; margin-bottom:12px">
+      <h1 style="margin:0">Admin dashboard</h1>
+      <span class="muted">Ingelogd als {{ auth()->user()->email }}</span>
     </div>
 
-    <!-- Openstaande FAQ's -->
-    <div style="background:#FFF4D6; padding:2rem; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,0.1); text-align:center;">
-      <h3 style="font-size:1.4rem; font-weight:bold; margin-bottom:1rem;">Openstaande FAQ’s</h3>
-      <p style="font-size:2.5rem; color:#8B0000; margin:0;">{{ $pendingFaqs }}</p>
-    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <div class="card-body">
+          <strong style="display:block; margin-bottom:.25rem;">Totaal gebruikers</strong>
+          <div style="font-size:2rem; font-weight:800; line-height:1">{{ $userCount }}</div>
+          <div class="stack" style="justify-content:space-between; margin-top:.75rem">
+            <span class="muted">Beheer accounts</span>
+            <a class="btn btn-muted" href="{{ route('admin.users.index') }}">Openen →</a>
+          </div>
+        </div>
+      </article>
 
-    <!-- Contactberichten -->
-    <div style="background:#E0FFE0; padding:2rem; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,0.1); text-align:center;">
-      <h3 style="font-size:1.4rem; font-weight:bold; margin-bottom:1rem;">Contactberichten</h3>
-      <p style="font-size:2.5rem; color:#8B0000; margin:0;">{{ $contactCount }}</p>
-    </div>
+      <article class="card">
+        <div class="card-body">
+          <strong style="display:block; margin-bottom:.25rem;">Openstaande FAQ’s</strong>
+          <div style="font-size:2rem; font-weight:800; line-height:1">{{ $pendingFaqs }}</div>
+          <div class="stack" style="justify-content:space-between; margin-top:.75rem">
+            <span class="muted">Beantwoord vragen</span>
+            <a class="btn btn-muted" href="{{ route('admin.faq.index') }}">Openen →</a>
+          </div>
+        </div>
+      </article>
 
-    <!-- Totaal Bestellingen -->
-    <div style="background:#D6F0FF; padding:2rem; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,0.1); text-align:center;">
-      <h3 style="font-size:1.4rem; font-weight:bold; margin-bottom:1rem;">Totaal bestellingen</h3>
-      <p style="font-size:2.5rem; color:#8B0000; margin:0;">{{ $orderCount }}</p>
+      <article class="card">
+        <div class="card-body">
+          <strong style="display:block; margin-bottom:.25rem;">Contactberichten</strong>
+          <div style="font-size:2rem; font-weight:800; line-height:1">{{ $contactCount }}</div>
+          <div class="stack" style="justify-content:space-between; margin-top:.75rem">
+            <span class="muted">Inbox</span>
+            <a class="btn btn-muted" href="{{ route('admin.contact.index') }}">Openen →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-body">
+          <strong style="display:block; margin-bottom:.25rem;">Totaal bestellingen</strong>
+          <div style="font-size:2rem; font-weight:800; line-height:1">{{ $orderCount }}</div>
+          <div class="stack" style="justify-content:space-between; margin-top:.75rem">
+            <span class="muted">Overzicht</span>
+            <a class="btn btn-muted" href="{{ route('admin.orders.index') }}">Openen →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-body">
+          <strong style="display:block; margin-bottom:.25rem;">Nieuwsbeheer</strong>
+          <p class="muted" style="margin:.25rem 0">Publiceer of bewerk nieuwsitems.</p>
+          <div class="stack" style="justify-content:flex-end; margin-top:.5rem">
+            <a class="btn btn-muted" href="{{ route('admin.news.index') }}">Naar nieuws →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-body">
+          <strong style="display:block; margin-bottom:.25rem;">Productbeheer</strong>
+          <p class="muted" style="margin:.25rem 0">Beheer producten en prijzen.</p>
+          <div class="stack" style="justify-content:flex-end; margin-top:.5rem">
+            <a class="btn btn-muted" href="{{ route('admin.products.index') }}">Naar producten →</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
-</main>
 @endsection

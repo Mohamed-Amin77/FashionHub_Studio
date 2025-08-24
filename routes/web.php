@@ -7,7 +7,7 @@ use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use App\Models\FaqCategory;
 use App\Models\User;
 use App\Models\NewsItem;
-use App\Models\Pizza;
+use App\Models\Product;
 
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\NewPasswordController;
@@ -19,6 +19,7 @@ use App\Http\Controllers\NewsController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ProductController; // public catalog
 
 use App\Http\Middleware\AdminMiddleware;
 
@@ -30,19 +31,22 @@ use App\Http\Controllers\Admin\AdminFaqCategoryController;
 use App\Http\Controllers\Admin\AdminFaqController;
 use App\Http\Controllers\Admin\ContactController as AdminContactController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
-use App\Http\Controllers\Admin\PizzaController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 
 // Homepage
 Route::get('/', function () {
     $faqCategories = FaqCategory::with('faqs')->get();
     $users         = User::latest()->take(12)->get();
     $newsItems     = NewsItem::latest()->paginate(3);
-    $pizzas        = Pizza::all();
+    $products      = Product::all(); 
 
-    return view('welcome', compact('faqCategories', 'users', 'newsItems', 'pizzas'));
+    return view('welcome', compact('faqCategories', 'users', 'newsItems', 'products'));
 })->name('home');
 
-// Publieke gebruikersprofielen
+// (Optional) Public catalog routes
+Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show');
+// Public user profiles
 Route::get('/users',        [UserController::class, 'index'])->name('users.index');
 Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show');
 
@@ -50,15 +54,15 @@ Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show')
 Route::get('/faq',  [FaqController::class, 'publicIndex'])->name('faq.public');
 Route::post('/faq', [FaqController::class, 'submit'])->name('faq.submit');
 
-// Contactformulier
+// Contact form
 Route::get('/contact',  [ContactController::class, 'show'])->name('contact.form');
 Route::post('/contact', [ContactController::class, 'submit'])->name('contact.submit');
 
-// Nieuws
+// News
 Route::get('/nieuws',            [NewsController::class, 'index'])->name('news.index');
 Route::get('/nieuws/{newsItem}', [NewsController::class, 'show'])->name('news.show');
 
-// E-mailverificatie
+// Email verification
 Route::get('/verify-email', function () {
     return view('auth.verify-email');
 })->middleware('auth')->name('verification.notice');
@@ -73,7 +77,7 @@ Route::post('/email/verification-notification', function () {
     return back()->with('status', 'Verification link sent!');
 })->middleware(['auth', 'throttle:6,1'])->name('verification.send');
 
-// Gast routes (login, register, wachtwoord vergeten)
+// Guest routes (login, register, forgot password)
 Route::middleware('guest')->group(function () {
     Route::get('/wachtwoord-vergeten',      [PasswordResetLinkController::class, 'create'])->name('password.request');
     Route::post('/wachtwoord-vergeten',     [PasswordResetLinkController::class, 'store'])->name('password.email');
@@ -92,7 +96,7 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/user/update',  [UserController::class, 'update'])->name('user.update');
     Route::get('/dashboard',    [UserController::class, 'dashboard'])->name('user.dashboard');
 
-    Route::post('/orders',           [OrderController::class, 'store'])->name('orders.store');
+    Route::post('/orders',           [OrderController::class, 'store'])->name('cart.add');
     Route::get('/orders',            [OrderController::class, 'index'])->name('orders.index');
     Route::delete('/orders/{order}', [OrderController::class, 'destroy'])->name('orders.destroy');
 });
@@ -108,18 +112,34 @@ Route::middleware(['auth', AdminMiddleware::class])
         Route::post('users/{user}/promote', [UserManagementController::class, 'promote'])->name('users.promote');
         Route::post('users/{user}/demote',  [UserManagementController::class, 'demote'])->name('users.demote');
 
-        Route::resource('pizzas', PizzaController::class)->names('pizzas');
+        Route::resource('products', AdminProductController::class)->names('products');
 
         Route::get('orders',            [AdminOrderController::class, 'index'])->name('orders.index');
         Route::get('orders/{order}',    [AdminOrderController::class, 'show'])->name('orders.show');
         Route::delete('orders/{order}', [AdminOrderController::class, 'destroy'])->name('orders.destroy');
 
-        Route::resource('news', AdminNewsController::class)->names('news');
+        Route::resource('news', AdminNewsController::class)
+        ->only(['index','create','store','edit','update','destroy'])
+        ->names('news');
         Route::resource('faq-categories', AdminFaqCategoryController::class)->names('faq-categories');
         Route::resource('faq', AdminFaqController::class)->names('faq');
 
         // Contact inbox
         Route::get('contact/inbox', [AdminContactController::class, 'index'])->name('contact.index');
-        Route::get('contact/{id}',     [AdminContactController::class, 'show'])->name('contact.show');
-        Route::delete('contact/{id}',  [AdminContactController::class, 'destroy'])->name('contact.destroy');
+        Route::get('contact/{id}',   [AdminContactController::class, 'show'])->name('contact.show');
+        Route::delete('contact/{id}',[AdminContactController::class, 'destroy'])->name('contact.destroy');
     });
+
+// -------- Cart & Checkout --------
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
+
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
+Route::post('/cart/update', [CartController::class, 'update'])->name('cart.update');
+Route::post('/cart/clear', [CartController::class, 'clear'])->name('cart.clear');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout.show');
+    Route::post('/checkout/place', [CheckoutController::class, 'place'])->name('checkout.place');
+});

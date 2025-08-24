@@ -72,7 +72,7 @@ return [
     */
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'no-reply@demomailtrap.com'),
-        'name'    => env('MAIL_FROM_NAME', 'Pizzeria Antonio'),
+        'name'    => env('MAIL_FROM_NAME', 'FashionHub Studio.'),
     ],
 
     /*

@@ -6,19 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    
-    public function up()
-{
-    Schema::table('contact_messages', function (Blueprint $table) {
-        $table->string('subject')->after('email');
-    });
-}
+    public function up(): void
+    {
+        if (!Schema::hasColumn('contact_messages', 'subject')) {
+            Schema::table('contact_messages', function (Blueprint $table) {
+                $table->string('subject')->nullable();
+            });
+        }
+    }
 
-public function down()
-{
-    Schema::table('contact_messages', function (Blueprint $table) {
-        $table->dropColumn('subject');
-    });
-}
-
+    public function down(): void
+    {
+        if (Schema::hasColumn('contact_messages', 'subject')) {
+            Schema::table('contact_messages', function (Blueprint $table) {
+                $table->dropColumn('subject');
+            });
+        }
+    }
 };

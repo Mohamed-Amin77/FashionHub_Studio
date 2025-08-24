@@ -20,11 +20,6 @@ use App\Models\FaqCategory;
 use App\Models\User;
 use App\Models\NewsItem;
 
-/*
-|--------------------------------------------------------------------------
-| Public homepage
-|--------------------------------------------------------------------------
-*/
 Route::get('/', function () {
     $faqCategories = FaqCategory::with('faqs')->get();
     $users         = User::latest()->take(12)->get();
@@ -33,22 +28,14 @@ Route::get('/', function () {
     return view('welcome', compact('faqCategories','users','newsItems'));
 })->name('home');
 
-/*
-|--------------------------------------------------------------------------
-| Public FAQ & Contact
-|--------------------------------------------------------------------------
-*/
+// FAQ EN contact
 Route::get('/faq',         [FaqController::class,'publicIndex'])->name('faq.public');
 Route::post('/faq/submit', [FaqController::class,'submit'])     ->name('faq.submit');
 
 Route::get('/contact',     [ContactController::class,'show'])   ->name('contact.form');
 Route::post('/contact',    [ContactController::class,'submit']) ->name('contact.submit');
 
-/*
-|--------------------------------------------------------------------------
-| Public News
-|--------------------------------------------------------------------------
-*/
+// News
 Route::get('/nieuws',            [NewsController::class,'index'])->name('news.index');
 Route::get('/nieuws/{newsItem}', [NewsController::class,'show']) ->name('news.show');
 
@@ -60,11 +47,7 @@ Route::get('/profielen', [App\Http\Controllers\UserController::class, 'publicInd
 Route::get('/profielen/{user}', [App\Http\Controllers\UserController::class, 'publicShow'])
      ->name('profiles.show');
 
-/*
-|--------------------------------------------------------------------------
-| Authentication
-|--------------------------------------------------------------------------
-*/
+// Auth routes  
 Route::get('/login',    [LoginController::class,'showLoginForm'])->name('login');
 Route::post('/login',   [LoginController::class,'login']);
 Route::post('/logout',  [LoginController::class,'logout'])      ->name('logout');
@@ -72,17 +55,11 @@ Route::post('/logout',  [LoginController::class,'logout'])      ->name('logout')
 Route::get('/register', [RegisteredUserController::class,'showRegistrationForm'])->name('register');
 Route::post('/register',[RegisteredUserController::class,'register']);
 
-/*
-|--------------------------------------------------------------------------
-| Authenticated User Routes
-|--------------------------------------------------------------------------
-*/
+// Auth users 
 Route::middleware('auth')->group(function () {
-    // Dashboard
     Route::get('/dashboard',        [UserController::class,'userDashboard'])
          ->name('user.dashboard');
 
-    // Profile show/edit/update, with {username}
     Route::get('/profile/{username}',       [UserController::class,'profile'])
          ->name('profile.show');
     Route::get('/profile/{username}/edit',  [UserController::class,'edit'])
@@ -90,21 +67,15 @@ Route::middleware('auth')->group(function () {
     Route::put('/profile/{username}',       [UserController::class,'update'])
          ->name('profile.update');
 
-    // Place orders
     Route::post('/orders', [OrderController::class,'store'])
-         ->name('orders.store');
+         ->name('cart.add');
 });
 
-/*
-|--------------------------------------------------------------------------
-| Admin Routes (only for admins)
-|--------------------------------------------------------------------------
-*/
+// Auth admins 
 Route::middleware(['auth', AdminMiddleware::class])
      ->prefix('admin')
      ->name('admin.')
      ->group(function () {
-         // Dashboard
          Route::get('dashboard', [AdminDashboardController::class,'index'])
               ->name('dashboard');
 
@@ -116,23 +87,19 @@ Route::middleware(['auth', AdminMiddleware::class])
          Route::resource('users', UserManagementController::class)
               ->except('show');
 
-         // News
          Route::resource('news', AdminNewsController::class)
               ->names('news');
 
-         // FAQ categories & questions
          Route::resource('faq-categories', AdminFaqCategoryController::class)
               ->names('faq-categories');
          Route::resource('faq',             AdminFaqController::class)
               ->names('faq');
 
-         // Contact inbox
          Route::get('contact/inbox',    [AdminContactController::class,'inbox'])
               ->name('contact.inbox');
          Route::delete('contact/{message}', [AdminContactController::class,'destroy'])
               ->name('contact.destroy');
 
-         // Orders
          Route::get('orders',          [AdminOrderController::class,'index'])
               ->name('orders.index');
          Route::delete('orders/{order}', [AdminOrderController::class,'destroy'])

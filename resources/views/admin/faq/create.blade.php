@@ -13,7 +13,6 @@
         style="background:#fff; padding:2rem; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.1);">
     @csrf
 
-    {{-- Categorie --}}
     <div style="margin-bottom:1rem;">
       <label for="faq_category_id">Categorie</label><br>
       <select name="faq_category_id" id="faq_category_id" required
@@ -28,7 +27,6 @@
       @error('faq_category_id') <div style="color:#c00;">{{ $message }}</div> @enderror
     </div>
 
-    {{-- Vraag --}}
     <div style="margin-bottom:1rem;">
       <label for="question">Vraag</label><br>
       <input type="text" id="question" name="question" value="{{ old('question') }}" required
@@ -36,7 +34,6 @@
       @error('question') <div style="color:#c00;">{{ $message }}</div> @enderror
     </div>
 
-    {{-- Antwoord (optioneel) --}}
     <div style="margin-bottom:1rem;">
       <label for="answer">Antwoord (optioneel)</label><br>
       <textarea id="answer" name="answer" rows="4"
@@ -44,7 +41,6 @@
       @error('answer') <div style="color:#c00;">{{ $message }}</div> @enderror
     </div>
 
-    {{-- Submit --}}
     <button type="submit"
             style="background:#8B0000; color:#fff; padding:.75rem 1.5rem; border:none; border-radius:5px; cursor:pointer;">
       Opslaan

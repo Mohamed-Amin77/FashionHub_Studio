@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Mijn Profiel – Pizzeria Antonio')
+@section('title', 'Mijn Profiel – FashionHub Studio.')
 
 @section('content')
   <main style="padding:2rem; max-width:600px; margin:2rem auto; background:#fff; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">

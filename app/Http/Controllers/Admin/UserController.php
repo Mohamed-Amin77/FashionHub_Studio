@@ -10,10 +10,11 @@ use App\Models\User;
 class UserController extends Controller
 {
     // Dashboard voor ingelogde gebruikers
-    public function dashboard()
-    {
-        $user = auth()->user();
-        return view('user.dashboard', compact('user'));
+    public function dashboard() {
+        if (auth()->user()->isAdmin()) { //if admin
+            return redirect()->route('admin.dashboard');
+        }
+        return view('user.dashboard'); //if user
     }
 
     // Publiek profiel bekijken

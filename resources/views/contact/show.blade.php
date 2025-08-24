@@ -1,25 +1,28 @@
-{{-- resources/views/contact/show.blade.php --}}
 @extends('layouts.app')
 
 @section('title', 'Contactbericht bekijken')
 
 @section('content')
-<main style="padding:2rem; max-width:600px; margin:2rem auto; background:#fff; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.05);">
-  <h1 style="color:#8B0000; font-size:1.75rem; margin-bottom:1rem;">Contactbericht</h1>
+<section class="section" style="max-width:720px; margin:0 auto;">
+  <h1 style="margin:0 0 12px 0">Contactbericht</h1>
 
-  <div style="margin-bottom:1rem;">
-    <p><strong>Naam:</strong> {{ $message->name }}</p>
-    <p><strong>E-mailadres:</strong> {{ $message->email }}</p>
-    <p><strong>Onderwerp:</strong> {{ $message->subject }}</p>
+  <div class="stack" style="flex-direction:column; align-items:stretch; gap:6px">
+    <div><strong>Naam:</strong> {{ $message->name }}</div>
+    <div><strong>E-mail:</strong> {{ $message->email }}</div>
+    @if(!empty($message->subject))
+      <div><strong>Onderwerp:</strong> {{ $message->subject }}</div>
+    @endif
   </div>
 
-  <div>
-    <h2 style="margin-bottom:.5rem; color:#8B0000;">Bericht</h2>
-    <p style="white-space:pre-wrap;">{{ $message->message }}</p>
+  <div style="margin-top:12px">
+    <p class="muted" style="margin:0 0 6px">Bericht</p>
+    <div style="padding:12px; background:#1a1b21; border:1px solid rgba(255,255,255,.08); border-radius:12px;">
+      <p style="white-space:pre-wrap; margin:0">{{ $message->message }}</p>
+    </div>
   </div>
 
-  <div style="margin-top:1.5rem;">
-    <x-button color="secondary" onclick="location.href='{{ route('home') }}'">Terug naar home</x-button>
+  <div class="stack" style="justify-content:flex-end; margin-top:16px">
+    <a class="btn btn-muted" href="{{ route('home') }}">Terug naar home</a>
   </div>
-</main>
+</section>
 @endsection

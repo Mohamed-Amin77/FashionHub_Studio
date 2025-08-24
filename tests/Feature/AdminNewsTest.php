@@ -18,22 +18,22 @@ class AdminNewsTest extends TestCase
 
     public function test_admin_can_create_news_item()
     {
-        // ⛔ Zet CSRF-middleware uit voor deze test
+        // Zet CSRF-middleware uit voor deze test
         $this->withoutMiddleware(\App\Http\Middleware\VerifyCsrfToken::class);
 
-        // 🛠️ Maak een admin-gebruiker aan
+        // Maak een admin-gebruiker aan
         $admin = User::factory()->create([
             'is_admin' => true,
         ]);
 
-        // 🔐 Voer de actie uit als admin
+        // Voer de actie uit als admin
         $response = $this->actingAs($admin)->post('/admin/news', [
             'title'            => 'Test Nieuws',
             'content'          => 'Dit is een testnieuwsitem.',
             'publication_date' => now()->format('Y-m-d'),
         ]);
 
-        // ✅ Controleer de redirect en database
+        // Controleer de redirect en database
         $response->assertRedirect();
         $this->assertDatabaseHas('news_items', [
             'title' => 'Test Nieuws',

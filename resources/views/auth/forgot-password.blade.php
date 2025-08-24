@@ -1,23 +1,21 @@
-{{-- resources/views/auth/forgot-password.blade.php --}}
 @extends('layouts.app')
 
-@section('title', 'Wachtwoord vergeten – Pizzeria Antonio')
+@section('title', 'Wachtwoord vergeten – FashionHub Studio.')
 
 @section('content')
-  <main style="padding:2rem; max-width:400px; margin:3rem auto; background:#fff; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
-    <h1 style="font-family:'Sigmar One',cursive; color:#8B0000; text-align:center; margin-bottom:1.5rem;">
-      Wachtwoord vergeten
-    </h1>
+  <section class="section" style="max-width:420px; margin:28px auto;">
+    <h1 style="margin:0 0 12px; font-weight:800;">Wachtwoord vergeten</h1>
+    <p class="muted" style="margin:0 0 16px;">Vul je e-mail in en we sturen je een reset-link.</p>
 
     @if (session('status'))
-      <div style="background:#e6ffed; color:#2e7d32; padding:1rem; border-radius:5px; margin-bottom:1rem; text-align:center;">
+      <div style="background:#0f1a13; border:1px solid #1b3f2a; color:#b7e4c7; padding:12px; border-radius:12px; margin-bottom:12px">
         {{ session('status') }}
       </div>
     @endif
 
     @if ($errors->any())
-      <div style="background:#ffe2e2; color:#c00; padding:1rem; border-radius:5px; margin-bottom:1rem;">
-        <ul style="margin:0; padding-left:1.25rem;">
+      <div style="background:#1a1212; border:1px solid #4a2323; color:#f2b8b5; padding:12px; border-radius:12px; margin-bottom:12px">
+        <ul style="margin:0; padding-left:18px;">
           @foreach ($errors->all() as $error)
             <li>{{ $error }}</li>
           @endforeach
@@ -25,30 +23,19 @@
       </div>
     @endif
 
-    <form method="POST" action="{{ route('password.email') }}" style="display:grid; gap:1rem;">
+    <form method="POST" action="{{ route('password.email') }}" class="stack" style="flex-direction:column; gap:12px;">
       @csrf
 
       <div>
-        <label for="email" style="display:block; margin-bottom:.5rem; font-weight:600;">E-mailadres</label>
-        <input
-          id="email"
-          type="email"
-          name="email"
-          value="{{ old('email') }}"
-          required
-          autofocus
-          style="width:100%; padding:.75rem; border:1px solid #ccc; border-radius:5px;"
-        >
+        <label for="email" class="muted" style="display:block; margin-bottom:6px;">E-mailadres</label>
+        <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus class="field">
       </div>
 
-      <button type="submit"
-              style="width:100%; background:#8B0000; color:#fff; padding:.75rem; border:none; border-radius:5px; font-size:1rem; cursor:pointer;">
-        Verstuur reset-link
-      </button>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Verstuur reset-link</button>
 
-      <p style="text-align:center; margin-top:1rem; font-size:.9rem;">
-        <a href="{{ route('login') }}" style="color:#8B0000; text-decoration:none;">← Terug naar inloggen</a>
+      <p class="muted" style="text-align:center; margin-top:4px;">
+        <a class="menu-link" href="{{ route('login') }}" style="padding:0; border-radius:0;">← Terug naar inloggen</a>
       </p>
     </form>
-  </main>
+  </section>
 @endsection

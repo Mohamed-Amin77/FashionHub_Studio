@@ -12,7 +12,7 @@ class ContactController extends Controller
 {
     public function show()
     {
-        return view('contact');
+        return view('contact.form');
     }
 
     public function submit(Request $request)
