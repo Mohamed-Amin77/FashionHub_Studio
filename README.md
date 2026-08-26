@@ -125,15 +125,28 @@ QUEUE_CONNECTION=sync
 
 ## Screenshots
 
-<!-- TODO: voeg hier screenshots toe van de homepage, het admin-dashboard, het profiel, de FAQ-pagina en het contactformulier. -->
+Screenshots van de website: nog toe te voegen bij de indiening.
 
 ## Gebruikte bronnen
 
--   Laravel documentatie: https://laravel.com/docs
--   Laravel Fortify documentatie: https://laravel.com/docs/fortify
--   Cursusmateriaal en oefeningen Backend Web (EHB)
-<!-- TODO: vul aan met alle bronnen die je effectief gebruikt hebt (Stack Overflow, tutorials, ...) -->
+Laravel Docs voor framework-functionaliteit.
 
-### AI-gebruik
+Tailwind CSS Docs voor styling.
 
-<!-- TODO: voeg hier een link naar of export van je AI-chatlog toe (bv. gedeelde Claude/ChatGPT-conversatie), zoals gevraagd in de opdracht. -->
+Vite Docs voor bundling.
+
+ChatGPT AI-ondersteuning voor:
+
+PHPUnit-tests in tests/Feature/ProfileTest.php (regels 1–20),
+
+debuggen van bestel-logica in app/Http/Controllers/Admin/OrderController.php (regels 1–20),
+
+validatie in app/Http/Controllers/UserController.php (regels 50–65),
+
+database-seeders in database/seeders/ProductSeeder.php (regels 1–30),
+
+inrichting van app/Http/Middleware/AdminMiddleware.php (regels 1–20).
+
+Gebruikt om te debuggen in het algemeen
+
+Foto's van internet voor de profielfoto's
