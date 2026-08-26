@@ -14,10 +14,11 @@ class AdminUserSeeder extends Seeder
             ['email' => 'admin@ehb.be'],
             [
                 'name' => 'Admin',
-                'username' => 'adminuser', 
+                'username' => 'admin',
                 'email_verified_at' => now(),
                 'password' => Hash::make('Password!321'),
                 'role' => 'admin',
+                'is_admin' => true,
             ]
         );
     }

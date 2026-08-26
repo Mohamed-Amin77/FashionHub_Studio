@@ -2,13 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Password;
-use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
-use App\Models\FaqCategory;
-use App\Models\User;
-use App\Models\NewsItem;
-use App\Models\Product;
-
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\LoginController;
@@ -20,6 +16,8 @@ use App\Http\Controllers\FaqController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController; // public catalog
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
 
 use App\Http\Middleware\AdminMiddleware;
 
@@ -34,14 +32,7 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 
 // Homepage
-Route::get('/', function () {
-    $faqCategories = FaqCategory::with('faqs')->get();
-    $users         = User::latest()->take(12)->get();
-    $newsItems     = NewsItem::latest()->paginate(3);
-    $products      = Product::all(); 
-
-    return view('welcome', compact('faqCategories', 'users', 'newsItems', 'products'));
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // (Optional) Public catalog routes
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
@@ -63,19 +54,14 @@ Route::get('/nieuws',            [NewsController::class, 'index'])->name('news.i
 Route::get('/nieuws/{newsItem}', [NewsController::class, 'show'])->name('news.show');
 
 // Email verification
-Route::get('/verify-email', function () {
-    return view('auth.verify-email');
-})->middleware('auth')->name('verification.notice');
+Route::get('/verify-email', [EmailVerificationController::class, 'notice'])
+    ->middleware('auth')->name('verification.notice');
 
-Route::get('/verify-email/{id}/{hash}', function (EmailVerificationRequest $request) {
-    $request->fulfill();
-    return redirect()->route('user.dashboard');
-})->middleware(['auth', 'signed'])->name('verification.verify');
+Route::get('/verify-email/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+    ->middleware(['auth', 'signed'])->name('verification.verify');
 
-Route::post('/email/verification-notification', function () {
-    auth()->user()->sendEmailVerificationNotification();
-    return back()->with('status', 'Verification link sent!');
-})->middleware(['auth', 'throttle:6,1'])->name('verification.send');
+Route::post('/email/verification-notification', [EmailVerificationController::class, 'send'])
+    ->middleware(['auth', 'throttle:6,1'])->name('verification.send');
 
 // Guest routes (login, register, forgot password)
 Route::middleware('guest')->group(function () {
@@ -131,9 +117,6 @@ Route::middleware(['auth', AdminMiddleware::class])
     });
 
 // -------- Cart & Checkout --------
-use App\Http\Controllers\CartController;
-use App\Http\Controllers\CheckoutController;
-
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
 Route::post('/cart/update', [CartController::class, 'update'])->name('cart.update');
